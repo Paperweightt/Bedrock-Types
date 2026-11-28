@@ -1,15 +1,29 @@
 {
-	"name": "bedrock-types",
+	"name": "@paperweightt/bedrock-types",
 	"version": "0.1.0",
 	"description": "Shared TypeScript type definitions",
+	"keywords": [
+		"types",
+		"typescript"
+	],
+	"homepage": "https://github.com/Paperweightt/Bedrock-Types#readme",
+	"bugs": {
+		"url": "https://github.com/Paperweightt/Bedrock-Types/issues"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Paperweightt/Bedrock-Types.git"
+	},
+	"license": "MIT",
+	"author": "paperweightt",
 	"type": "module",
-	"main": "./dist/index.d.ts",
-	"types": "./dist/index.d.ts",
 	"exports": {
 		".": {
 			"types": "./dist/index.d.ts"
 		}
 	},
+	"main": "./dist/index.d.ts",
+	"types": "./dist/index.d.ts",
 	"files": [
 		"dist"
 	],
@@ -23,14 +37,9 @@
 		"format": "biome format --write .",
 		"prepack": "pnpm run build"
 	},
-	"keywords": [
-		"types",
-		"typescript"
-	],
 	"dependencies": {
 		"bc-minecraft-bedrock-types": "1.25.0-0"
 	},
-	"license": "MIT",
 	"devDependencies": {
 		"@biomejs/biome": "^2.0.0",
 		"@types/node": "^26.6.11",
