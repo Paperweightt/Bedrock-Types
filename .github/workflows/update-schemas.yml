@@ -1,0 +1,87 @@
+name: Update schemas
+
+# Checks Blockception's schema repo daily; when there is a new commit,
+# bumps the pin, regenerates types, and opens a PR.
+
+on:
+  schedule:
+    - cron: "0 6 * * *" # daily at 06:00 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 12.18.0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: pnpm
+
+      - name: Check upstream for new commit
+        id: check
+        run: |
+          set +e
+          OUT=$(node scripts/check-upstream.mjs)
+          echo "$OUT"
+          if echo "$OUT" | grep -q UP_TO_DATE; then
+            echo "updated=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "updated=true" >> "$GITHUB_OUTPUT"
+          SHA=$(echo "$OUT" | grep '^upstream:' | awk '{print $2}')
+          echo "sha=${SHA}" >> "$GITHUB_OUTPUT"
+
+      - name: Early exit when up to date
+        if: steps.check.outputs.updated == 'false'
+        run: echo "Schemas are up to date"
+
+      - name: Install dependencies
+        if: steps.check.outputs.updated == 'true'
+        run: pnpm install
+
+      - name: Bump pin + regenerate
+        if: steps.check.outputs.updated == 'true'
+        env:
+          UPDATE_PIN: "true"
+        run: |
+          node scripts/check-upstream.mjs
+          pnpm fetch:schemas
+          pnpm generate
+          pnpm check
+          pnpm lint
+
+      - name: Create PR
+        if: steps.check.outputs.updated == 'true'
+        env:
+          SHA: ${{ steps.check.outputs.sha }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          SHORT="${SHA::7}"
+          BRANCH="chore/schemas-$SHORT"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -b "$BRANCH"
+          git add -A
+          git commit -m "chore: regenerate types from Blockception schemas ($SHORT)
+
+          Upstream: Blockception/Minecraft-bedrock-json-schemas@$SHA"
+          git push origin "$BRANCH"
+          gh pr create \
+            --title "chore: regenerate types from Blockception schemas ($SHORT)" \
+            --body "Upstream schema update detected: \`Blockception/Minecraft-bedrock-json-schemas@$SHA\`.
+
+          This PR bumps the pinned ref in \`scripts/schema-source.json\` and regenerates \`src/generated/\`.
+
+          Merge to ship the update (or run the release workflow)." \
+            --head "$BRANCH" \
+            --base main
