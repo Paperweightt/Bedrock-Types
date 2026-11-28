@@ -12,6 +12,19 @@ Mojang's [`Mojang/bedrock-schemas`](https://github.com/Mojang/bedrock-schemas) a
 - Versioned, hand-authored sources (`source/resource/entity/1.10.0/entity.json`) with proper `"minecraft:client_entity"` keys (Mojang's generator fused the key into `"minecraft:client_entityattachable"`)
 - `patternProperties`/`propertyNames` usage, correct-typed `default`s, real enum coverage for filters
 
+## Usage
+
+```sh
+npm i @paperweightt/bedrock-types   # or: pnpm add / yarn add / bun add
+```
+
+```ts
+import { BehaviorEntities } from '@paperweightt/bedrock-types'
+
+type EntityDoc = BehaviorEntities.EntityDocument
+const components = entityDoc['minecraft:entity']?.components
+```
+
 ## How it works
 
 ```sh
@@ -22,14 +35,7 @@ pnpm lint            # biome
 pnpm build           # emit declarations to dist/
 ```
 
-The generator (`scripts/generate.ts`) emits one self-contained module per schema file into `src/generated/` (mirroring the schema tree), plus a namespace barrel so same-named types across domains stay collision-free:
-
-```ts
-import { BehaviorEntities } from 'bedrock-types'
-
-type EntityDoc = BehaviorEntities.EntityDocument
-const components = entityDoc['minecraft:entity']?.components
-```
+The generator (`scripts/generate.ts`) emits one self-contained module per schema file into `src/generated/` (mirroring the schema tree), plus a namespace barrel so same-named types across domains stay collision-free.
 
 It deliberately fixes the failure modes found in Mojang's types:
 
