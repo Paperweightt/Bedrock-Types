@@ -1,0 +1,42 @@
+{
+	"name": "bedrock-types",
+	"version": "0.1.0",
+	"description": "Shared TypeScript type definitions",
+	"type": "module",
+	"main": "./dist/index.d.ts",
+	"types": "./dist/index.d.ts",
+	"exports": {
+		".": {
+			"types": "./dist/index.d.ts"
+		}
+	},
+	"files": [
+		"dist"
+	],
+	"scripts": {
+		"build": "tsc --project tsconfig.build.json",
+		"check": "tsc --noEmit",
+		"fetch:schemas": "node scripts/fetch-schemas.mjs",
+		"generate": "tsx scripts/generate.ts && biome check --write src/generated",
+		"lint": "biome check .",
+		"lint:fix": "biome check --write .",
+		"format": "biome format --write .",
+		"prepack": "pnpm run build"
+	},
+	"keywords": [
+		"types",
+		"typescript"
+	],
+	"dependencies": {
+		"bc-minecraft-bedrock-types": "1.25.0-0"
+	},
+	"license": "MIT",
+	"devDependencies": {
+		"@biomejs/biome": "^2.0.0",
+		"@types/node": "^26.6.11",
+		"tar-stream": "^3.3.0",
+		"tsx": "^4.19.0",
+		"typescript": "^5.8.0"
+	},
+	"packageManager": "pnpm@12.18.0"
+}
