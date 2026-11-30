@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\fog\fog.json
+// Source entry: resource/fog/fog.json
 /**
  * A rendering feature intended for obscuring the player's view distance, usually for colored atmospherics or for seamlessly occluding sharp boundaries such as unloaded chunks..
  * Title: Fog

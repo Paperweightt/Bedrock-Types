@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\items\items.json
+// Source entry: behavior/items/items.json
 /**
  * Minecraft items
  * Title: Item

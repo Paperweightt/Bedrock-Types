@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: general\world_x_packs.json
+// Source entry: general/world_x_packs.json
 /**
  * UNDOCUMENTED.
  */

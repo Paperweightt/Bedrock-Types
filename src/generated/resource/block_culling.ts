@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\block_culling\block_culling.json
+// Source entry: resource/block_culling/block_culling.json
 /**
  * A resource pack file that helps the system determine how to change the appearance of this block.
  * Title: Block Culling

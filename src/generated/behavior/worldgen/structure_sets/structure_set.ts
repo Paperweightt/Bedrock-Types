@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\worldgen\structure_sets\structure_set.json
+// Source entry: behavior/worldgen/structure_sets/structure_set.json
 /**
  * A Jigsaw Structure Set is a collection of Jigsaw Structures that are placed according to a set of rules.
  * Title: Structure Set

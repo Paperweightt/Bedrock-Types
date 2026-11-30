@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\sounds\music_definitions.json
+// Source entry: resource/sounds/music_definitions.json
 /**
  * The definition file of music of the resourcepack.
  */

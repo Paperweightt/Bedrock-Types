@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\biomes_client.json
+// Source entry: resource/biomes_client.json
 /**
  * The minecraft biomes definition file.
  * Title: Biomes Client

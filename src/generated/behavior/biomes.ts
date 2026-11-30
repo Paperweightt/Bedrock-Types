@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\biomes\biomes.json
+// Source entry: behavior/biomes/biomes.json
 /**
  * The minecraft biome behavior specification.
  * Title: Biome Behavior

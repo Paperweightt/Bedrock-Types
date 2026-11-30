@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\render_controllers\render_controllers.json
+// Source entry: resource/render_controllers/render_controllers.json
 /**
  * A collection of render controllers to apply.
  * Title: Render Controllers

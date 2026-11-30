@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\animations\actor_animation.json
+// Source entry: resource/animations/actor_animation.json
 /**
  * The RP animation that changes an actors models, or molang data.
  * Title: Actor Animation

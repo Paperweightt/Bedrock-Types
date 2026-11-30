@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\loot_tables\loot_tables.json
+// Source entry: behavior/loot_tables/loot_tables.json
 /**
  * A minecraft loot table.
  * Title: Loot Table

@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\spawn_rules\spawn_rules.json
+// Source entry: behavior/spawn_rules/spawn_rules.json
 /**
  * Data-Driven spawning allows you to adjust the spawn conditions of mobs.
  * Title: Spawn Rules
