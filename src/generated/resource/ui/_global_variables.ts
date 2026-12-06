@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\ui\_global_variables.json
+// Source entry: resource/ui/_global_variables.json
 /**
  * Global variables that can be used in any JSON UI file.
  */

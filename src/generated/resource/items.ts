@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\items\items.json
+// Source entry: resource/items/items.json
 export type ResourceItemsDocument = Item &
 	Item & {
 		format_version?: FormatVersion

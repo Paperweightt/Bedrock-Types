@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\cameras\presets\cameras.json
+// Source entry: behavior/cameras/presets/cameras.json
 /**
  * A camera preset is a set of values that define a camera's position and rotation. This can be used to quickly set a camera to a specific position and rotation.
  * Title: Camera Preset

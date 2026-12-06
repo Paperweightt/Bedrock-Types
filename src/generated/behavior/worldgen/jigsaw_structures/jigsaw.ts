@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\worldgen\jigsaw_structures\jigsaw.json
+// Source entry: behavior/worldgen/jigsaw_structures/jigsaw.json
 /**
  * A Jigsaw Structure is a group of Structure Templates that make up a larger structure. Jigsaw Structures are placed during world generation.
  * Title: Jigsaw

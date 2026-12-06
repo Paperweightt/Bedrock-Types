@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\particles\particles.json
+// Source entry: resource/particles/particles.json
 /**
  * A particle definition file.
  * Title: Particle

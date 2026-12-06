@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\lighting\lighting.json
+// Source entry: resource/lighting/lighting.json
 export interface ResourceLightingDocument {
 	format_version?: FormatVersion
 	/**

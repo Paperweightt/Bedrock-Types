@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\materials\materials.json
+// Source entry: resource/materials/materials.json
 /**
  * A collection of material specifications for the render engine of minecraft.
  * Title: Material

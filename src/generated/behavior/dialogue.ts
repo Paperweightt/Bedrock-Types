@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\dialogue\dialogue.json
+// Source entry: behavior/dialogue/dialogue.json
 /**
  * Specifies the dialogue scenes.
  * Title: NPC Dialogue

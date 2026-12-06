@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\textures\terrain_texture.json
+// Source entry: resource/textures/terrain_texture.json
 /**
  * An collection of texture definitions.
  * Title: Terrain Texture File

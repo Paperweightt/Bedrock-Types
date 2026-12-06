@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\entities\entities.json
+// Source entry: behavior/entities/entities.json
 /**
  * The minecraft entity behavior specification.
  * Title: Entity Behavior

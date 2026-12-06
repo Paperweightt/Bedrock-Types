@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\point_lights\point_lights.json
+// Source entry: resource/point_lights/point_lights.json
 export interface ResourcePointLightsDocument {
 	format_version?: FormatVersion
 	/**

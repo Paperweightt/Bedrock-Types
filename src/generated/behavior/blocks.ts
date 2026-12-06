@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\blocks\blocks.json
+// Source entry: behavior/blocks/blocks.json
 /**
  * The minecraft block behavior specification.
  * Title: Block Behavior
@@ -439,13 +439,13 @@ export type Friction = number
  * The description identifier of the geometry file to use to render this block. This identifier must match an existing geometry identifier in any of the currently loaded resource packs.
  */
 export type Geometry =
-	| string
+	| BD_identifier_ref
 	| {
 			/**
 			 * The description identifier of the geometry file to use to render this block. This identifier must match an existing geometry identifier in any of the currently loaded resource packs.
 			 * Title: Identifier
 			 */
-			identifier: string
+			identifier: BD_identifier_ref
 			/**
 			 * A list of bones that should be visible when rendering this block. If not specified, all bones will be visible.
 			 * Title: Bone Visibility
@@ -967,6 +967,8 @@ export type TintMethod =
 	| 'dry_foliage'
 	| 'grass'
 	| 'water'
+
+export type BD_identifier_ref = string
 
 /**
  * The instrument sound to be played
