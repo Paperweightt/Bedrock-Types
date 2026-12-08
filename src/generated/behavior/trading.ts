@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\trading\trading.json
+// Source entry: behavior/trading/trading.json
 /**
  * UNDOCUMENTED.
  * Title: Trading

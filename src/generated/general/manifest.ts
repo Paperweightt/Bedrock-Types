@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: general\manifest.json
+// Source entry: general/manifest.json
 /**
  * The minecraft manifest schema.
  */

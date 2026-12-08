@@ -1,5 +1,5 @@
 {
 	"repo": "Blockception/Minecraft-bedrock-json-schemas",
-	"ref": "af82975a5b25d64373e4a4c5fd4d76c2ff774fa5",
+	"ref": "a586bfeb01ada041c15a3f6446362f489d73551c",
 	"note": "Schemas are fetched from the GitHub tarball of this pinned commit. Bump `ref` and re-run `pnpm fetch:schemas` to upgrade."
 }

@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\feature_rules\feature_rules.json
+// Source entry: behavior/feature_rules/feature_rules.json
 /**
  * Each feature rule controls exactly one feature and serves as the root of a chain of feature data.
  * Title: Feature Rules

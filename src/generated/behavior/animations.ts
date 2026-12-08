@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\animations\animations.json
+// Source entry: behavior/animations/animations.json
 /**
  * An animation definition for an entity.
  * Title: Animation
