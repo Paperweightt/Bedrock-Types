@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\sounds\server_sound_definitions.json
+// Source entry: behavior/sounds/server_sound_definitions.json
 /**
  * Lets behavior packs declare server-side sound definitions for sounds played from script.
  * Title: Server Sound Definitions

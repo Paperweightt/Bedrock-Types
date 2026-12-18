@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\worldgen\template_pools\template_pool.json
+// Source entry: behavior/worldgen/template_pools/template_pool.json
 /**
  * Used to pair block rules with Structure Templates and to randomly place Structure Templates using a weighted list.
  * Title: Template Pool

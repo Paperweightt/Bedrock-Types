@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\entity\entity.json
+// Source entry: resource/entity/entity.json
 export type ResourceEntityDocument = ActorEntity180 | ActorEntity1100
 
 /**

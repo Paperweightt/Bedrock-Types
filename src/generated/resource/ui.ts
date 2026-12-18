@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\ui\ui.json
+// Source entry: resource/ui/ui.json
 /**
  * Title: Minecraft JSON UI
  */

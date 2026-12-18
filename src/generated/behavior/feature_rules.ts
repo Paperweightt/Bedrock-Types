@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\feature_rules\feature_rules.json
+// Source entry: behavior/feature_rules/feature_rules.json
 /**
  * Each feature rule controls exactly one feature and serves as the root of a chain of feature data.
  * Title: Feature Rules
@@ -258,6 +258,7 @@ export type D_filters_spec =
 			RandomChance &
 			RedstoneStrengthAtPosition &
 			RiderCount &
+			Speed &
 			SurfaceMob &
 			TakingFireDamage &
 			TargetDistance &
@@ -1928,6 +1929,20 @@ export interface RiderCount {
 }
 
 /**
+ * Compares the subject's speed in meters per second. Vertical speed is signed.
+ * Title: Speed
+ */
+export interface Speed {
+	test: 'speed' | 'horizontal_speed' | 'vertical_speed'
+	operator?: Operator
+	subject?: Subject
+	/**
+	 * The speed to compare against, in meters per second.
+	 */
+	value: number
+}
+
+/**
  * Tests if the subject is a surface mob.
  * Title: Surface Mob
  */
@@ -2103,6 +2118,7 @@ export type Effect =
 	| 'darkness'
 	| 'fatal_poison'
 	| 'fire_resistance'
+	| 'freezing'
 	| 'haste'
 	| 'health_boost'
 	| 'hunger'

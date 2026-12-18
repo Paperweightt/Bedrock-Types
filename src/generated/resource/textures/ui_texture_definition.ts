@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\textures\ui_texture_definition.json
+// Source entry: resource/textures/ui_texture_definition.json
 /**
  * The file that specifies either 9slice texture or Aseprite flipbook.
  */

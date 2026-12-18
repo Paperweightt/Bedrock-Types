@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\textures\flipbook_textures.json
+// Source entry: resource/textures/flipbook_textures.json
 /**
  * The file that specifies animated textures.
  */

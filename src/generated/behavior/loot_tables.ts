@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\loot_tables\loot_tables.json
+// Source entry: behavior/loot_tables/loot_tables.json
 /**
  * A minecraft loot table.
  * Title: Loot Table
@@ -144,6 +144,7 @@ export interface Functions {
 		| 'enchant_randomly'
 		| 'enchant_with_levels'
 		| 'exploration_map'
+		| 'explosion_decay'
 		| 'fill_container'
 		| 'furnace_smelt'
 		| 'looting_enchant'
@@ -171,6 +172,7 @@ export interface Functions {
 		| 'minecraft:enchant_randomly'
 		| 'minecraft:enchant_with_levels'
 		| 'minecraft:exploration_map'
+		| 'minecraft:explosion_decay'
 		| 'minecraft:fill_container'
 		| 'minecraft:furnace_smelt'
 		| 'minecraft:looting_enchant'

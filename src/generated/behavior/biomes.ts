@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\biomes\biomes.json
+// Source entry: behavior/biomes/biomes.json
 /**
  * The minecraft biome behavior specification.
  * Title: Biome Behavior
@@ -51,9 +51,9 @@ export interface Components {
 	'minecraft:overworld_height'?: OverworldHeight
 	'minecraft:partially_frozen'?: PartiallyFrozen
 	'minecraft:replace_biomes'?: ReplaceBiomes
-	'minecraft:subsurface_builder'?: SurfaceBuilder
+	'minecraft:subsurface_builder'?: SubsurfaceBuilder
 	'minecraft:surface_material_adjustments'?: SurfaceMaterialAdjustments
-	'minecraft:surface_builder'?: SurfaceBuilder2
+	'minecraft:surface_builder'?: SurfaceBuilder
 	'minecraft:tags'?: Tags
 	'minecraft:village_type'?: VillageType
 }
@@ -280,72 +280,10 @@ export interface ReplaceBiomes {
 
 /**
  * Allows specifying a `minecraft:surface_builder` to be applied to biomes located underneath the Overworld's terrain surface
- * Title: Surface Builder
+ * Title: Subsurface Builder
  */
-export interface SurfaceBuilder {
-	/**
-	 * Controls the block types used for terrain generation.
-	 */
-	builder: {
-		/**
-		 * The specification for the noise used by the surface builder.
-		 * Title: Noise Descriptor
-		 */
-		noise_descriptor: {
-			/**
-			 * Governs the attenuation of the first n octaves in the generated noise.
-			 * Title: Amplitudes
-			 */
-			amplitudes: readonly number[]
-			/**
-			 * Governs the general frequency characteristics of the generated noise. Lower value results in noise with lower frequency content.
-			 * Title: First Octave
-			 */
-			first_octave: number
-			/**
-			 * The string used to initialize the noise. Has no impact on the qualitative aspects of the generated values.
-			 * Title: Name
-			 */
-			name: string
-		}
-		/**
-		 * The noise block specifiers defining which ranges of noise are associated with which blocks. The ranges provided are valid on the interval [-1, 1], and may overlap at their endpoints.
-		 * Title: Noise Block Specifiers
-		 */
-		noise_block_specifiers: readonly {
-			/**
-			 * The block to place if the noise sample satisfies the provided threshold/range
-			 */
-			block?: BlockReference
-			/**
-			 * The string identifier of the noise associated with this NoiseBlockSpecifier.
-			 */
-			noise?: string
-			/**
-			 * The range of sampled noise value associated with the provided Block.
-			 * Title: Range
-			 */
-			range?: {
-				/**
-				 * Minimum value.
-				 */
-				min: number
-				/**
-				 * Maximum value.
-				 */
-				max: number
-			}
-			/**
-			 * The minimum sampled noise value associated with the provided Block.
-			 * Title: Threshold
-			 */
-			threshold?: number
-		}[]
-		/**
-		 * A list of blocks that the surface builder is not allowed to replace. Leaving this list empty or unspecified will allow the replacement of any (non-air) block type.
-		 */
-		non_replaceable_blocks?: readonly BlockReference[]
-	}
+export interface SubsurfaceBuilder {
+	builder: NoiseGradient
 }
 
 /**
@@ -363,11 +301,11 @@ export interface SurfaceMaterialAdjustments {
  * Controls the materials used for terrain generation.
  * Title: Surface Builder
  */
-export interface SurfaceBuilder2 {
+export interface SurfaceBuilder {
 	/**
 	 * Controls the block types used for terrain generation.
 	 */
-	builder: {
+	builder: NoiseGradient & {
 		/**
 		 * Controls the block type used for the surface of this biome.
 		 * Title: Top Material
@@ -574,6 +512,64 @@ export type BlockReference =
 	  }
 
 export type BB_transformation = string | readonly (string | readonly unknown[])[]
+
+/**
+ * Places continuous bands of blocks according to a noise distribution.
+ * Title: Noise Gradient
+ */
+export interface NoiseGradient {
+	type: 'minecraft:noise_gradient'
+	/**
+	 * The specification for the noise used by the surface builder.
+	 */
+	noise_descriptor: {
+		/**
+		 * Governs the attenuation of the first n octaves in the generated noise.
+		 * Title: Amplitudes
+		 */
+		amplitudes: readonly number[]
+		/**
+		 * Governs the general frequency characteristics of the generated noise. Lower value results in noise with lower frequency content.
+		 * Title: First Octave
+		 */
+		first_octave: number
+		/**
+		 * The string used to initialize the noise. Has no impact on the qualitative aspects of the generated values.
+		 * Title: Name
+		 */
+		name: string
+	}
+	/**
+	 * The noise block specifiers defining which ranges of noise are associated with which blocks. The ranges provided are valid on the interval [-1, 1], and may overlap at their endpoints.
+	 */
+	noise_block_specifiers: readonly {
+		/**
+		 * The block to place if the noise sample satisfies the provided threshold/range
+		 */
+		block: BlockReference
+		/**
+		 * The string identifier of the noise associated with this NoiseBlockSpecifier.
+		 */
+		noise?: string
+		/**
+		 * The range of sampled noise value associated with the provided Block.
+		 * Title: Range
+		 */
+		range?: {
+			min: number
+			max: number
+		}
+		/**
+		 * The minimum sampled noise value associated with the provided Block.
+		 * Title: Threshold
+		 */
+		threshold?: number
+	}[]
+	/**
+	 * A list of blocks that the surface builder is not allowed to replace. Leaving this list empty or unspecified will allow the replacement of any (non-air) block type.
+	 */
+	non_replaceable_blocks?: readonly BlockReference[]
+}
 
 /**
  * A minecraft block identifier.

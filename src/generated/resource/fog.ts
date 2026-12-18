@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\fog\fog.json
+// Source entry: resource/fog/fog.json
 /**
  * A rendering feature intended for obscuring the player's view distance, usually for colored atmospherics or for seamlessly occluding sharp boundaries such as unloaded chunks..
  * Title: Fog
@@ -219,11 +219,11 @@ export interface volumeDensityObject {
 	 */
 	max_density: unit_interval_or_keyframe
 	/**
-	 * The height in blocks that the ground fog will become it's maximum density.
+	 * The height in blocks at which ground fog reaches maximum density.
 	 */
 	max_density_height?: height_or_keyframe
 	/**
-	 * The height in blocks that the ground fog will be completely transparent and begin to appear. This value needs to be at least 1 higher than `max_density_height`.
+	 * The height in blocks at which ground fog becomes transparent.
 	 */
 	zero_density_height?: height_or_keyframe
 	/**
@@ -249,12 +249,14 @@ export type unit_interval_or_keyframe = Record<string, unknown> | number
 
 export type height_or_keyframe = Record<string, unknown> | number
 
-export type color_or_keyframe = Record<string, unknown> | LightingColor
+export type color_or_keyframe = Record<string, unknown> | media_coefficient
 
 /**
  * Controls the distribution of scattered light.
  */
 export type HeyneyGreenSteinG = number
+
+export type media_coefficient = LightingColor | [number, number, number]
 
 /**
  * The color of the light emitted by the block, in RGB format or hex format.

@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\animation_controllers\animation_controller.json
+// Source entry: behavior/animation_controllers/animation_controller.json
 /**
  * Animation controller for behaviors.
  * Title: Animation Controller

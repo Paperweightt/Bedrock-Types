@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\items\items.json
+// Source entry: behavior/items/items.json
 /**
  * Minecraft items
  * Title: Item
@@ -575,7 +575,7 @@ export interface PiercingWeapon {
  */
 export interface Projectile {
 	/**
-	 * How long you must charge a projectile for it to critically hit.
+	 * Specifies the minimum launch power a player must reach for the projectile to critically hit. Negative values disable critical hits.
 	 */
 	minimum_critical_power?: number
 	/**
@@ -838,6 +838,7 @@ export interface Tags {
 		| 'minecraft:stone_tier'
 		| 'minecraft:stone_tool_materials'
 		| 'minecraft:sulfur_cube_archetype_bouncy'
+		| 'minecraft:sulfur_cube_archetype_cold'
 		| 'minecraft:sulfur_cube_archetype_regular'
 		| 'minecraft:sulfur_cube_archetype_slow_flat'
 		| 'minecraft:sulfur_cube_archetype_fast_flat'

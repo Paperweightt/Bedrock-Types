@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\atmospherics\atmospherics.json
+// Source entry: resource/atmospherics/atmospherics.json
 /**
  * The properties of the atmosphere
  * Title: Atmospherics

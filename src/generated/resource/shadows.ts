@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\shadows\shadows.json
+// Source entry: resource/shadows/shadows.json
 /**
  * The properties of the shadows
  * Title: Shadows

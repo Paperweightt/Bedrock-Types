@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\dimensions\dimensions.json
+// Source entry: behavior/dimensions/dimensions.json
 /**
  * The minecraft dimension behavior specification.
  * Title: Dimension Behavior

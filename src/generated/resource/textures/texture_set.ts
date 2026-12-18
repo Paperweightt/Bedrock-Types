@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\textures\texture_set.json
+// Source entry: resource/textures/texture_set.json
 export interface ResourceTexturesTextureSetDocument {
 	/**
 	 * A version that tells minecraft what type of data format can be expected when reading this file.

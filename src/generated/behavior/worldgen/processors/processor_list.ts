@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\worldgen\processors\processor_list.json
+// Source entry: behavior/worldgen/processors/processor_list.json
 /**
  * Rules used by Jigsaw Structures to determine which blocks to modify or replace when placing a Structure Template in the world.
  * Title: Processor List

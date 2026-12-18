@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\sounds.json
+// Source entry: resource/sounds.json
 /**
  * Sound definitions.
  * Title: Sounds.json

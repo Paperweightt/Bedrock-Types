@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\models\entity\model_entity.json
+// Source entry: resource/models/entity/model_entity.json
 export type ResourceModelsEntityModelEntityDocument =
 	| Geometry1210
 	| ModelSchemaFor180
