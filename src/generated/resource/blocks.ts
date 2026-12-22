@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\blocks.json
+// Source entry: resource/blocks.json
 /**
  * The minecraft block definition file.
  * Title: Blocks

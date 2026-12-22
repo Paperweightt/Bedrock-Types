@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\models\entity\model_entity.json
+// Source entry: resource/models/entity/model_entity.json
 export type ResourceModelsEntityModelEntityDocument =
 	| Geometry1210
 	| ModelSchemaFor180
@@ -551,7 +551,28 @@ export interface A_direction_uv {
 	uv_rotation?: unknown
 }
 
-export type A_display_transform = unknown
+export interface A_display_transform {
+	/**
+	 * Amount in degrees the block should be rotated on each axis. "rotation" is specified as [x, y, z] using floating point values and must be axis aligned, otherwise the value will be rounded to the nearest axis-aligned value.
+	 */
+	rotation?: readonly unknown[]
+	/**
+	 * Amount the block should be scaled along each axis. "scale" is specified as [x, y, z] using floating point values.
+	 */
+	scale?: readonly unknown[]
+	/**
+	 * Amount the block should be translated along each axis. "translation" is specified as [x, y, z] using floating point values.
+	 */
+	translation?: readonly unknown[]
+	/**
+	 * Offset to the pivot point around which to apply the scale. "scale_pivot" is specified as [x, y, z] using floating point values.
+	 */
+	scale_pivot?: readonly unknown[]
+	/**
+	 * Offset to the pivot point around which to apply the rotation. "rotation_pivot" is specified as [x, y, z] using floating point values.
+	 */
+	rotation_pivot?: readonly unknown[]
+}
 
 export interface E_direction_uv {
 	/**

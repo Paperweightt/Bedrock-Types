@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\attachables\attachables.json
+// Source entry: resource/attachables/attachables.json
 export type ResourceAttachablesDocument = ActorAnimation180 &
 	ActorAnimation1100 &
 	ActorAnimation1100 & {

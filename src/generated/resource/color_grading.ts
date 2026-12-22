@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\color_grading\color_grading.json
+// Source entry: resource/color_grading/color_grading.json
 /**
  * The properties of the color grading
  * Title: Color Grading

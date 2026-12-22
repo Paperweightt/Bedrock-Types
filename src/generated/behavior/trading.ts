@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\trading\trading.json
+// Source entry: behavior/trading/trading.json
 /**
  * UNDOCUMENTED.
  * Title: Trading
@@ -172,6 +172,7 @@ export interface Functions2 {
 		| 'enchant_randomly'
 		| 'enchant_with_levels'
 		| 'exploration_map'
+		| 'explosion_decay'
 		| 'fill_container'
 		| 'furnace_smelt'
 		| 'looting_enchant'
@@ -199,6 +200,7 @@ export interface Functions2 {
 		| 'minecraft:enchant_randomly'
 		| 'minecraft:enchant_with_levels'
 		| 'minecraft:exploration_map'
+		| 'minecraft:explosion_decay'
 		| 'minecraft:fill_container'
 		| 'minecraft:furnace_smelt'
 		| 'minecraft:looting_enchant'

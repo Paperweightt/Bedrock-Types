@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\voxel_shapes\voxel_shape.json
+// Source entry: behavior/voxel_shapes/voxel_shape.json
 /**
  * A behavior pack file that defines the voxel shape used for collision and culling of a custom block. Voxel shapes use pixel coordinates (1 block = 16 pixels) and can be referenced by the block geometry component's 'culling' property.
  * Title: Voxel Shape

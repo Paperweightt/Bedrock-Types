@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\textures\item_texture.json
+// Source entry: resource/textures/item_texture.json
 /**
  * UNDOCUMENTED.
  * Title: Item Texture File

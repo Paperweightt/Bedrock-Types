@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\water\water.json
+// Source entry: resource/water/water.json
 /**
  * The properties of the water
  * Title: Water

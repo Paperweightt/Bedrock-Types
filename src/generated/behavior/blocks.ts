@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\blocks\blocks.json
+// Source entry: behavior/blocks/blocks.json
 /**
  * The minecraft block behavior specification.
  * Title: Block Behavior
@@ -82,7 +82,7 @@ export type Category = 'construction' | 'equipment' | 'items' | 'nature' | 'none
 /**
  * Block states are variables that can be set to different values in order to change how your block looks or behaves.
  */
-export type States = { readonly [key: string]: EI | EJ }
+export type States = { readonly [key: string]: FA | FB }
 
 /**
  * A shortcut for creators to use Vanilla block states without needing to define and manage a series of events or triggers on custom blocks
@@ -102,6 +102,7 @@ export interface Traits {
 export interface Component {
 	'minecraft:block_entity'?: BlockEntity
 	'minecraft:chest_obstruction'?: ChestObstruction
+	'minecraft:climbable'?: Climbable
 	'minecraft:collision_box'?: CollisionBox
 	'minecraft:connection_rule'?: ConnectionRule
 	'minecraft:crafting_table'?: CraftingTable
@@ -117,6 +118,7 @@ export interface Component {
 	'minecraft:geometry'?: Geometry
 	'minecraft:instrument_sound'?: InstrumentSound
 	'minecraft:item_visual'?: ItemVisual
+	'minecraft:jukebox_playlist_source'?: JukeboxPlaylistSource
 	'minecraft:leashable'?: Leashable
 	'minecraft:light_dampening'?: LightDampening
 	'minecraft:light_emission'?: LightEmission
@@ -150,9 +152,9 @@ export interface Component {
  */
 export type MolangBoolean = string | boolean
 
-export type EI = unknown
+export type FA = unknown
 
-export interface EJ {
+export interface FB {
 	values: {
 		/**
 		 * The lowest integer this state supports. This is also used as the default state value.
@@ -242,7 +244,7 @@ export interface BlockEntity {
 	 */
 	dynamic_properties?: boolean
 	/**
-	 * [EXPERIMENTAL] Adds a container to this block.
+	 * Adds a container to this block.
 	 */
 	container?: {
 		/**
@@ -278,9 +280,38 @@ export interface ChestObstruction {
 }
 
 /**
- * This component can be specified as a Boolean. If this component is omitted, the default value for this component is true, which will give your block the default values for its parameters (a collision box the size/shape of a regular block).
+ * Defines the climbable properties of this block.
+ * Title: Climbable
  */
-export type CollisionBox = boolean | E_entry | readonly E_entry[]
+export interface Climbable {
+	/**
+	 * Whether an entity can climb this block when its feet are sharing the same position as the block.
+	 */
+	can_climb: boolean
+	/**
+	 * Whether the player can stop descending and hold their position when sneaking. Defaults to false.
+	 */
+	can_hold_position_while_sneaking?: boolean
+}
+
+/**
+ * Defines the area of the block that collides with entities. Set to true for a full block or false to disable collision.
+ */
+export type CollisionBox =
+	| boolean
+	| readonly {
+			/**
+			 * Minimal position of the bounds of the collision box. [0, 0, 0] is the bottom-left of the cube.
+			 * Title: Min
+			 */
+			min?: F_coordinates
+			/**
+			 * Maximum position of the bounds of the collision box. [16, 16, 16] is the top-right of the cube.
+			 * Title: Max
+			 */
+			max?: F_coordinates
+	  }[]
+	| string
 
 /**
  * Allows custom blocks to define whether other blocks with connection behavior - such as fences, walls, bars, and glass panes - can try to create a connection.
@@ -326,16 +357,16 @@ export type DestructibleByExplosion =
 	  }
 
 /**
- * Describes the destructible by mining properties for this block. If set to true, the block will take the default number of seconds to destroy. If set to false, this block is indestructible by mining. If the component is omitted, the block will take the default number of seconds to destroy.
+ * Controls how long it takes to mine this block. Set to true for the default mining time or false to prevent mining.
  */
 export type DestructibleByMining =
 	| boolean
 	| {
 			/**
-			 * Sets the number of seconds it takes to destroy the block with base equipment. Greater numbers result in greater mining times.
-			 * Title: Seconds To Destroy
+			 * Sets the number of server simulation ticks it takes to mine the block with base equipment.
+			 * Title: Base Time To Destroy
 			 */
-			seconds_to_destroy?: number
+			base_time_to_destroy: number
 			/**
 			 * Optional array of objects to describe item-specific block destroy speeds.
 			 * Title: Item Specific Destroy Speeds
@@ -351,7 +382,7 @@ export type DestructibleByMining =
 							tags?: string
 					  }
 				/**
-				 * Sets the number of seconds it takes to destroy the block with base equipment. Greater numbers result in greater mining times.
+				 * Mining speed for that specific item. A negative number means the block can't be mined with that item.
 				 * Title: Destroy Speed
 				 */
 				destroy_speed: number
@@ -439,13 +470,13 @@ export type Friction = number
  * The description identifier of the geometry file to use to render this block. This identifier must match an existing geometry identifier in any of the currently loaded resource packs.
  */
 export type Geometry =
-	| string
+	| BE_identifier_ref
 	| {
 			/**
 			 * The description identifier of the geometry file to use to render this block. This identifier must match an existing geometry identifier in any of the currently loaded resource packs.
 			 * Title: Identifier
 			 */
-			identifier: string
+			identifier: BE_identifier_ref
 			/**
 			 * A list of bones that should be visible when rendering this block. If not specified, all bones will be visible.
 			 * Title: Bone Visibility
@@ -495,8 +526,8 @@ export type Geometry =
  * Title: Instrument Sound
  */
 export interface InstrumentSound {
-	up?: BJ_face
-	down?: BJ_face
+	up?: CA_face
+	down?: CA_face
 }
 
 /**
@@ -513,6 +544,11 @@ export interface ItemVisual {
 	 */
 	material_instances: MaterialInstances
 }
+
+/**
+ * Allows a jukebox directly below this block to use its existing single container as a playlist source.
+ */
+export type JukeboxPlaylistSource = Record<string, unknown>
 
 /**
  * Allows custom blocks to receive a lead attachment, including an offset field to change the position of the leash knot.
@@ -552,12 +588,12 @@ export type Loot = string
  * Sets the color of the block when rendered to a map. The color is represented as a hex value in the format "#RRGGBB". May also be expressed as an array of [R, G, B] from 0 to 255. If this component is omitted, the block will not show up on the map.
  */
 export type MapColor =
-	| CG_color
+	| CI_color
 	| {
 			/**
 			 * Title: Color
 			 */
-			color: CG_color
+			color: CI_color
 			/**
 			 * Tint multiplied to the color. Tint method logic varies, but often refers to the "rain" and "temperature" of the biome the block is placed in to compute the tint.
 			 * Title: Tint Method
@@ -693,15 +729,15 @@ export interface RandomOffset {
 	/**
 	 * Random offset on the x-axis
 	 */
-	x?: DE_entry
+	x?: DG_entry
 	/**
 	 * Random offset on the y-axis
 	 */
-	y?: DE_entry
+	y?: DG_entry
 	/**
 	 * Random offset on the z-axis
 	 */
-	z?: DE_entry
+	z?: DG_entry
 }
 
 /**
@@ -930,31 +966,7 @@ export type BlockReference =
 			tags?: Molang
 	  }
 
-export type E_entry =
-	| {
-			/**
-			 * Minimal position of the bounds of the collision box. origin is specified as [x, y, z] and must be in the range (-8, 0, -8) to (8, 16, 8), inclusive.
-			 * Title: Origin
-			 */
-			origin: readonly unknown[]
-			/**
-			 * Size of each side of the collision box. Size is specified as [x, y, z]. origin + size must be in the range (-8, 0, -8) to (8, 16, 8), inclusive.
-			 * Title: Size
-			 */
-			size: readonly unknown[]
-	  }
-	| {
-			/**
-			 * Minimal position of the bounds of the collision box. [0, 0, 0] is the bottom-left of the cube.
-			 * Title: Min
-			 */
-			min: readonly unknown[]
-			/**
-			 * Maximum position of the bounds of the collision box. [16, 16, 16] is the top-right of the cube.
-			 * Title: Max
-			 */
-			max: readonly unknown[]
-	  }
+export type F_coordinates = [unknown, unknown, unknown]
 
 /**
  * Tint multiplied to the color.
@@ -968,10 +980,12 @@ export type TintMethod =
 	| 'grass'
 	| 'water'
 
+export type BE_identifier_ref = string
+
 /**
  * The instrument sound to be played
  */
-export type BJ_face = string
+export type CA_face = string
 
 /**
  * The definition rule that specifies the behavior for one liquid type.
@@ -1009,9 +1023,9 @@ export interface DefinitionRule {
 	use_liquid_clipping?: boolean
 }
 
-export type CG_color = string | readonly unknown[]
+export type CI_color = string | readonly unknown[]
 
-export interface DE_entry {
+export interface DG_entry {
 	/**
 	 * This is the range of possible values we can pick from
 	 */

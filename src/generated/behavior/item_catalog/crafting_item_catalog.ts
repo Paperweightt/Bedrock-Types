@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\item_catalog\crafting_item_catalog.json
+// Source entry: behavior/item_catalog/crafting_item_catalog.json
 /**
  * Used to define the creative inventory/recipe book
  * Title: Crafting Item Catalog

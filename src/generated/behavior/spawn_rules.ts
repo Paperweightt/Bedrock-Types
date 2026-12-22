@@ -1,14 +1,11 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\spawn_rules\spawn_rules.json
+// Source entry: behavior/spawn_rules/spawn_rules.json
 /**
  * Data-Driven spawning allows you to adjust the spawn conditions of mobs.
  * Title: Spawn Rules
  */
 export interface BehaviorSpawnRulesDocument {
-	/**
-	 * A version that tells minecraft what type of data format can be expected when reading this file.
-	 */
-	format_version: '1.8.0' | '1.10.0' | '1.12.0'
+	format_version: FormatVersion
 	/**
 	 * Data-Driven spawning allows you to adjust the spawn conditions of mobs.
 	 */
@@ -59,6 +56,11 @@ export interface BehaviorSpawnRulesDocument {
 		}[]
 	}
 }
+
+/**
+ * A version that tells minecraft what type of data format can be expected when reading this file.
+ */
+export type FormatVersion = string
 
 /**
  * A minecraft entity identifier.
@@ -135,11 +137,11 @@ export interface DifficultyFilter {
 	/**
 	 * This is the minimum difficulty level that a mob spawns.
 	 */
-	min?: BAI_difficulty
+	min?: BBA_difficulty
 	/**
 	 * This is the maximum difficulty level that a mob spawns.
 	 */
-	max?: BAI_difficulty
+	max?: BBA_difficulty
 }
 
 /**
@@ -278,9 +280,9 @@ export type SpawnsUnderwater2 = Record<string, unknown>
  */
 export interface Weight {
 	/**
-	 * This is the priority of the mob spawning out of 100.
+	 * The relative weight of this mob when selecting which mob to spawn.
 	 */
-	default?: number
+	default: number
 	/**
 	 * UNDOCUMENTED.
 	 */
@@ -298,9 +300,9 @@ export interface WorldAgeFilter {
 	min?: number
 }
 
-export type Filters = C_groups_spec
+export type Filters = D_groups_spec
 
-export type BAI_difficulty = 'easy' | 'normal' | 'hard' | 'peaceful'
+export type BBA_difficulty = 'easy' | 'normal' | 'hard' | 'peaceful'
 
 /**
  * Herd.
@@ -352,25 +354,25 @@ export interface PermuteType {
 	guaranteed_count?: number
 }
 
-export type C_groups_spec = readonly C_groups_spec[] | C_filters_spec
+export type D_groups_spec = readonly D_groups_spec[] | D_filters_spec
 
-export type C_filters_spec =
+export type D_filters_spec =
 	| {
 			/**
 			 * All tests in an `all_of` group must pass in order for the group to pass.
 			 * Title: All Of
 			 */
-			all_of?: C_groups_spec
+			all_of?: D_groups_spec
 			/**
 			 * One or more tests in an `any_of` group must pass in order for the group to pass.
 			 * Title: Any Of
 			 */
-			any_of?: C_groups_spec
+			any_of?: D_groups_spec
 			/**
 			 * All tests in a `none_of` group must fail in order for the group to pass.
 			 * Title: None Of
 			 */
-			none_of?: C_groups_spec
+			none_of?: D_groups_spec
 	  }
 	| (ActorHealth &
 			AllSlotsEmpty &
@@ -462,6 +464,7 @@ export type C_filters_spec =
 			RandomChance &
 			RedstoneStrengthAtPosition &
 			RiderCount &
+			Speed &
 			SurfaceMob &
 			TakingFireDamage &
 			TargetDistance &
@@ -2132,6 +2135,20 @@ export interface RiderCount {
 }
 
 /**
+ * Compares the subject's speed in meters per second. Vertical speed is signed.
+ * Title: Speed
+ */
+export interface Speed {
+	test: 'speed' | 'horizontal_speed' | 'vertical_speed'
+	operator?: Operator
+	subject?: Subject
+	/**
+	 * The speed to compare against, in meters per second.
+	 */
+	value: number
+}
+
+/**
  * Tests if the subject is a surface mob.
  * Title: Surface Mob
  */
@@ -2307,6 +2324,7 @@ export type Effect =
 	| 'darkness'
 	| 'fatal_poison'
 	| 'fire_resistance'
+	| 'freezing'
 	| 'haste'
 	| 'health_boost'
 	| 'hunger'

@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\worldgen\jigsaw_structures\jigsaw.json
+// Source entry: behavior/worldgen/jigsaw_structures/jigsaw.json
 /**
  * A Jigsaw Structure is a group of Structure Templates that make up a larger structure. Jigsaw Structures are placed during world generation.
  * Title: Jigsaw
@@ -63,7 +63,7 @@ export interface Jigsaw {
 	/**
 	 * Pool Aliases are used to determine which Template Pool can be a substitute.
 	 */
-	pool_aliases?: readonly BAJ[]
+	pool_aliases?: readonly BBA[]
 	dimension_padding?:
 		| number
 		| {
@@ -113,7 +113,7 @@ export interface HeightProvider {
 	type?: 'constant' | 'uniform'
 }
 
-export type BAJ = PoolAlias
+export type BBA = PoolAlias
 
 export type C_groups_spec = readonly C_groups_spec[] | C_filters_spec
 
@@ -233,6 +233,7 @@ export type C_filters_spec =
 			RandomChance &
 			RedstoneStrengthAtPosition &
 			RiderCount &
+			Speed &
 			SurfaceMob &
 			TakingFireDamage &
 			TargetDistance &
@@ -1903,6 +1904,20 @@ export interface RiderCount {
 }
 
 /**
+ * Compares the subject's speed in meters per second. Vertical speed is signed.
+ * Title: Speed
+ */
+export interface Speed {
+	test: 'speed' | 'horizontal_speed' | 'vertical_speed'
+	operator?: Operator
+	subject?: Subject
+	/**
+	 * The speed to compare against, in meters per second.
+	 */
+	value: number
+}
+
+/**
  * Tests if the subject is a surface mob.
  * Title: Surface Mob
  */
@@ -2078,6 +2093,7 @@ export type Effect =
 	| 'darkness'
 	| 'fatal_poison'
 	| 'fire_resistance'
+	| 'freezing'
 	| 'haste'
 	| 'health_boost'
 	| 'hunger'

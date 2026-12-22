@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: behavior\entities\entities.json
+// Source entry: behavior/entities/entities.json
 /**
  * The minecraft entity behavior specification.
  * Title: Entity Behavior
@@ -31,6 +31,11 @@ export interface Entity {
 		 * Title: Animations
 		 */
 		animations?: { readonly [key: string]: string }
+		/**
+		 * Clears all AI goals when components change. By default, only affected goals are rebuilt.
+		 * Title: Clear Behaviors On Component Changes
+		 */
+		clear_behaviors_on_component_changes?: boolean
 		/**
 		 * Sets the identifier for this entity's description.
 		 * Title: Identifier
@@ -230,6 +235,7 @@ export interface Components {
 	'minecraft:can_fly'?: CanFly
 	'minecraft:can_join_raid'?: CanJoinRaid
 	'minecraft:can_power_jump'?: CanPowerJump
+	'minecraft:can_stand_on_brittle_ice'?: CanStandOnBrittleIce
 	'minecraft:can_stand_on_powder_snow'?: CanStandOnPowderSnow
 	'minecraft:cannot_be_attacked'?: CannotBeAttacked
 	'minecraft:celebrate_hunt'?: CelebrateHunt
@@ -248,6 +254,7 @@ export interface Components {
 	'minecraft:drying_out_timer'?: DryingOutTimer
 	'minecraft:dweller'?: Dweller
 	'minecraft:economy_trade_table'?: EconomyTradeTable
+	'minecraft:entity_rotation_always_follows_head'?: EntityRotationAlwaysFollowsHead
 	'minecraft:entity_sensor'?: EntitySensor2
 	'minecraft:environment_sensor'?: EnvironmentSensor
 	'minecraft:equip_item'?: EquipItem
@@ -384,6 +391,7 @@ export interface Components {
 	'minecraft:spawn_entity'?: SpawnEntity
 	'minecraft:spawn_on_death'?: SpawnOnDeath
 	'minecraft:spell_effects'?: SpellEffects
+	'minecraft:spherical_look_control'?: SphericalLookControl
 	'minecraft:strength'?: Strength
 	'minecraft:suspect_tracking'?: SuspectTracking
 	'minecraft:tameable'?: Tameable
@@ -391,6 +399,7 @@ export interface Components {
 	'minecraft:target_nearby_sensor'?: TargetNearbySensor
 	'minecraft:teleport'?: Teleport
 	'minecraft:tick_world'?: TickWorld
+	'minecraft:time_marker_sensor'?: TimeMarkerSensor
 	'minecraft:timer'?: Timer
 	'minecraft:trade_resupply'?: TradeResupply
 	'minecraft:trade_table'?: TradeTable
@@ -600,20 +609,20 @@ export interface Events {
 	/**
 	 * Event called on an entity that transforms into another entity.
 	 */
-	'minecraft:entity_transformed'?: FBG_event_base
+	'minecraft:entity_transformed'?: FCB_event_base
 	/**
 	 * Event called on an entity that is spawned through two entities breeding.
 	 */
-	'minecraft:entity_born'?: FBG_event_base
+	'minecraft:entity_born'?: FCB_event_base
 	/**
 	 * Event called on an entity that is placed in the level.
 	 */
-	'minecraft:entity_spawned'?: FBG_event_base
+	'minecraft:entity_spawned'?: FCB_event_base
 	/**
 	 * Event called on an entity whose fuse is lit and is ready to explode.
 	 */
-	'minecraft:on_prime'?: FBG_event_base
-	// additionalProperties: {"$ref":"#/definitions/FBG_event_base"}
+	'minecraft:on_prime'?: FCB_event_base
+	// additionalProperties: {"$ref":"#/definitions/FCB_event_base"}
 }
 
 /**
@@ -1026,7 +1035,7 @@ export interface Attack {
 	/**
 	 * Range of the random amount of damage the melee attack deals. A negative value can heal the entity instead of hurting it.
 	 */
-	damage: number | BDA
+	damage: number | BDB
 	/**
 	 * Identifier of the status ailment to apply to an entity attacked by this entity's melee attack.
 	 */
@@ -1298,7 +1307,7 @@ export interface Breedable {
 	/**
 	 * The list of entity definitions that this entity can breed with.
 	 */
-	breeds_with?: BEG_breeds_with_spec | readonly BEG_breeds_with_spec[]
+	breeds_with?: BEH_breeds_with_spec | readonly BEH_breeds_with_spec[]
 	/**
 	 * If true, the entity will become pregnant instead of spawning a baby.
 	 */
@@ -1422,6 +1431,11 @@ export type CanJoinRaid = Record<string, never>
  * Allows the entity to power jump like the horse does in vanilla.
  */
 export type CanPowerJump = Record<string, never>
+
+/**
+ * Defines whether a mob can stand on brittle ice without it cracking.
+ */
+export type CanStandOnBrittleIce = Record<string, unknown>
 
 /**
  * Defines whether an entity can stand on powder snow without sinking
@@ -1814,7 +1828,7 @@ export interface EconomyTradeTable {
 	/**
 	 * How much should the discount be modified by when the player has cured the Zombie Villager. Can be specified as a pair of numbers (low-tier trade discount and high-tier trade discount)
 	 */
-	cured_discount?: BHC
+	cured_discount?: BHE
 	/**
 	 * Name to be displayed while trading with this entity.
 	 */
@@ -1826,7 +1840,7 @@ export interface EconomyTradeTable {
 	/**
 	 * The Maximum the discount can be modified by when the player has cured the Zombie Villager. Can be specified as a pair of numbers (low-tier trade discount and high-tier trade discount)
 	 */
-	max_cured_discount?: BHC
+	max_cured_discount?: BHE
 	/**
 	 * The Maximum the discount can be modified by when the player has cured a nearby Zombie Villager.
 	 */
@@ -1856,6 +1870,11 @@ export interface EconomyTradeTable {
 	 */
 	use_legacy_price_formula?: boolean
 }
+
+/**
+ * Keeps the entity's rotation aligned with its head after look behaviors run. This overrides the yaw set by movement components, so it is intended for entities that turn in place.
+ */
+export type EntityRotationAlwaysFollowsHead = Record<string, unknown>
 
 /**
  * A component that fires an event when a set of conditions are met by other entities within the defined range.
@@ -2424,7 +2443,7 @@ export interface Healable {
 		 * Title: Result Item
 		 */
 		result_item?: BB
-		effects?: readonly BJG_effect[]
+		effects?: readonly BJJ_effect[]
 	}[]
 }
 
@@ -2527,7 +2546,7 @@ export interface FreeCameraControlled {
 }
 
 /**
- * Defines whether an entity should be affected by freezing.
+ * Prevents freezing buildup from powder snow and the Freezing mob effect, but does not prevent the mob effect from being applied or displaying particles. Use minecraft:mob_effect_immunity to block the Freezing mob effect.
  */
 export type FreezingImmune = Record<string, never>
 
@@ -2594,7 +2613,7 @@ export interface Interact {
 	/**
 	 * The interactions.
 	 */
-	interactions?: readonly CBB_interaction_spec[]
+	interactions?: readonly CBE_interaction_spec[]
 }
 
 /**
@@ -2611,9 +2630,10 @@ export interface Inventory {
 	 */
 	can_be_siphoned_from?: boolean
 	/**
-	 * Type of container this entity has. Can be horse, minecart_chest, chest_boat, minecart_hopper, inventory, container or hopper
+	 * Type of container this entity has.
 	 */
 	container_type?:
+		| 'none'
 		| 'horse'
 		| 'minecart_chest'
 		| 'chest_boat'
@@ -2626,7 +2646,7 @@ export interface Inventory {
 	 */
 	inventory_size?: number
 	/**
-	 * If true, only the entity can access the inventory.
+	 * If true, the entity will not drop its inventory on death.
 	 */
 	private?: boolean
 	/**
@@ -2746,11 +2766,11 @@ export interface JumpDynamic {
 	/**
 	 * Used during normal skip movement
 	 */
-	regular_skip_data?: CDA_skip_data
+	regular_skip_data?: CDD_skip_data
 	/**
 	 * Used when travelling quickly with skip movement
 	 */
-	fast_skip_data?: CDA_skip_data
+	fast_skip_data?: CDD_skip_data
 }
 
 /**
@@ -3057,7 +3077,7 @@ export interface MovementJump {
 	/**
 	 * Delay after landing when using the slime move control.
 	 */
-	jump_delay?: BDA
+	jump_delay?: BDB
 	/**
 	 * The maximum number in degrees the mob can turn per tick.
 	 */
@@ -3720,12 +3740,12 @@ export interface Npc {
 			 * UNDOCUMENTED.
 			 * Title: Translate
 			 */
-			translate?: CFI_rangeXYZ
+			translate?: CGB_rangeXYZ
 			/**
 			 * UNDOCUMENTED.
 			 * Title: Scale
 			 */
-			scale?: CFI_rangeXYZ
+			scale?: CGB_rangeXYZ
 		}
 		/**
 		 * UNDOCUMENTED.
@@ -3736,12 +3756,12 @@ export interface Npc {
 			 * UNDOCUMENTED.
 			 * Title: Translate
 			 */
-			translate?: CFI_rangeXYZ
+			translate?: CGB_rangeXYZ
 			/**
 			 * UNDOCUMENTED.
 			 * Title: Scale
 			 */
-			scale?: CFI_rangeXYZ
+			scale?: CGB_rangeXYZ
 		}
 		/**
 		 * UNDOCUMENTED.
@@ -4318,7 +4338,12 @@ export interface Projectile {
 			 * Range of damage to apply on impact. A random value in `[min, max]` is rolled per hit and the velocity-scaled `power_multiplier` term is added to it to define the projectile's base damage.
 			 * Title: Damage
 			 */
-			damage?: BDA
+			damage?: BDB
+			/**
+			 * A localization key to use as the death message when the impact damage kills an entity. If omitted, the default death message for projectiles is used. `%1$s` is the name of the killed entity and `%2$s` is the name of the projectile's owner, or of the projectile itself if it has no owner.
+			 * Title: Death Message Override
+			 */
+			death_message_override?: string
 			/**
 			 * If `true`, the projectile is removed when it deals damage to an entity.
 			 * Title: Destroy On Hit
@@ -4360,6 +4385,11 @@ export interface Projectile {
 			 */
 			power_multiplier?: number
 			/**
+			 * Scales impact damage to players from mob projectiles with world difficulty.
+			 * Title: Scale Damage With Difficulty
+			 */
+			scale_damage_with_difficulty?: boolean
+			/**
 			 * If `true`, the projectile only registers as the last hurt-by source on the target when at least one point of damage is actually dealt.
 			 * Title: Set Last Hurt Requires Damage
 			 */
@@ -4379,17 +4409,17 @@ export interface Projectile {
 			 * The effect's duration on easy mode.
 			 * Title: Duration Easy
 			 */
-			durationeasy?: CIA_duration
+			durationeasy?: CID_duration
 			/**
 			 * The effect's duration on hard mode.
 			 * Title: Duration Hard
 			 */
-			durationhard?: CIA_duration
+			durationhard?: CID_duration
 			/**
 			 * The effect's duration on normal mode.
 			 * Title: Duration Normal
 			 */
-			durationnormal?: CIA_duration
+			durationnormal?: CID_duration
 			/**
 			 * The identifier of the mob entity to affect.
 			 * Title: Effect
@@ -4445,7 +4475,7 @@ export interface Projectile {
 			 * How long, in seconds, the cloud persists before disappearing.
 			 * Title: Duration
 			 */
-			duration?: CIA_duration
+			duration?: CID_duration
 			/**
 			 * Particle effect emitted by the cloud.
 			 * Title: Particle
@@ -4834,7 +4864,7 @@ export interface Rideable {
 	/**
 	 * The list of positions and number of riders for each position for entities riding this entity.
 	 */
-	seats?: readonly CJB_seats_spec[]
+	seats?: readonly CJE_seats_spec[]
 }
 
 /**
@@ -5135,7 +5165,7 @@ export interface SpawnOnDeath {
 	/**
 	 * Additional random range of entities to spawn
 	 */
-	additional_spawn_range?: BHC
+	additional_spawn_range?: BHE
 	/**
 	 * What entity to spawn, defaults to owning entity when not set
 	 */
@@ -5183,7 +5213,7 @@ export interface SpellEffects {
 		 */
 		duration?: number | 'infinite'
 		/**
-		 * Boolean value. When set to true, applying this effect displays an animated graphic on-screen similar to the totem of undying effect. Obviously, this only works for players. Defaults to false.
+		 * Whether the effect displays an on-screen animation.
 		 * Title: Display On Screen Animation
 		 */
 		display_on_screen_animation?: boolean
@@ -5193,7 +5223,7 @@ export interface SpellEffects {
 		 */
 		effect?: Effect
 		/**
-		 * Boolean value. When set to true, the effect will be visible to the player. Defaults to true.
+		 * Whether the effect is visible.
 		 * Title: Visible
 		 */
 		visible?: boolean
@@ -5202,6 +5232,28 @@ export interface SpellEffects {
 	 * List of identifiers of effects to be removed from this entity after adding this component.
 	 */
 	remove_effects?: readonly string[]
+}
+
+/**
+ * Turns the entity's head toward targets set by look behaviors along the shortest arc in 3D.
+ * Title: Spherical Look Control
+ */
+export interface SphericalLookControl {
+	/**
+	 * Allowed pitch in degrees, from -90 (straight up) to 90 (straight down). Set both limits to the same value for fixed pitch.
+	 */
+	pitch_limits?: {
+		min: number
+		max: number
+	}
+	/**
+	 * Speed in degrees per second used to return the head's pitch to the nearest value within `pitch_limits` when no look request is present. Set to zero to disable idle pitch recovery. Does not limit turning toward requested targets.
+	 */
+	pitch_recovery_speed?: number
+	/**
+	 * Distance in blocks at or below which the look behavior's average pitch and yaw speed applies unchanged. Beyond this distance, turn speed is multiplied by `reference_distance` divided by the target distance. Distance is measured from the entity's breathing point to the requested look position. Applies only to position targets. Omit to disable distance scaling.
+	 */
+	reference_distance?: number
 }
 
 /**
@@ -5267,11 +5319,11 @@ export interface Tamemount {
 	/**
 	 * The list of items that, if carried while interacting with the entity, will anger it.
 	 */
-	auto_reject_items?: readonly DBC_auto_reject_items[]
+	auto_reject_items?: readonly DBG_auto_reject_items[]
 	/**
 	 * The list of items that can be used to increase the entity's temper and speed up the taming process.
 	 */
-	feed_items?: readonly DBC_feed_items[]
+	feed_items?: readonly DBG_feed_items[]
 	/**
 	 * The text that shows in the feeding interact button.
 	 */
@@ -5331,6 +5383,10 @@ export interface TargetNearbySensor {
  */
 export interface Teleport {
 	/**
+	 * If set to true, the entity can teleport into blocks that contain liquids, such as water.
+	 */
+	can_teleport_into_liquid?: boolean
+	/**
 	 * Modifies the chance that the entity will teleport if the entity is in darkness.
 	 */
 	dark_teleport_chance?: number
@@ -5347,6 +5403,10 @@ export interface Teleport {
 	 */
 	min_random_teleport_time?: number
 	/**
+	 * The level sound event which is played after a successful teleportation. Entities without a sound bound to this event play the default teleport sound. Use 'undefined' for a silent teleport.
+	 */
+	on_teleport_sound?: SoundEvent
+	/**
 	 * Entity will teleport to a random position within the area defined by this cube.
 	 */
 	random_teleport_cube?: VectorOf3Items
@@ -5355,13 +5415,24 @@ export interface Teleport {
 	 */
 	random_teleports?: boolean
 	/**
-	 * Maximum distance the entity will teleport when chasing a target.
+	 * Minimum distance the entity needs to be from the target to start teleporting towards it.
 	 */
 	target_distance?: number
 	/**
 	 * The chance that the entity will teleport between 0.0 and 1.0. 1.0 means 100%
 	 */
 	target_teleport_chance?: number
+	/**
+	 * The minimum and maximum distance the entity can teleport toward the target. Negative values teleport away from the target. Values need to be between -32 and 32.
+	 */
+	target_teleport_distance?: {
+		min: number
+		max: number
+	}
+	/**
+	 * The maximum random offset, on each axis and in either direction, added to the teleport directional vector. The y offset is rounded down to whole blocks. Values need to be between 0 and 32.
+	 */
+	target_teleport_offset?: [number, number, number]
 	/**
 	 * If true, the entity will attempt to teleport away from projectiles about to hit it
 	 */
@@ -5392,6 +5463,33 @@ export interface TickWorld {
 }
 
 /**
+ * Fires entity events when named time markers fire on world clocks.
+ * Title: Time Marker Sensor
+ */
+export interface TimeMarkerSensor {
+	/**
+	 * The world clock time markers to listen for. Entries identical to an earlier entry are ignored.
+	 */
+	triggers: readonly {
+		/**
+		 * The name of the world clock to listen to.
+		 * Title: Clock
+		 */
+		clock: string
+		/**
+		 * The name of the time marker on the clock to listen for.
+		 * Title: Time Marker
+		 */
+		time_marker: string
+		/**
+		 * Event to fire on this entity when the time marker fires.
+		 * Title: On Time Marker
+		 */
+		on_time_marker: Trigger2
+	}[]
+}
+
+/**
  * Adds a timer after which an event will fire.
  * Title: Timer
  */
@@ -5407,7 +5505,7 @@ export interface Timer {
 	/**
 	 * Amount of time in seconds for the timer. Specified as a pair of numbers (Minimum and max). Incompatible with random_time_choices.
 	 */
-	time?: BDA
+	time?: BDB
 	/**
 	 * Event to fire when the time on the timer runs out.
 	 */
@@ -5462,34 +5560,53 @@ export interface TradeTable {
 }
 
 /**
- * Defines the entity's trail to carry items.
+ * Causes an entity to leave a trail of blocks as it moves about the world. Obeys Mob Griefing rules.
  * Title: Trail
  */
 export interface Trail {
 	/**
-	 * The type of block you wish to be spawned by the entity as it move about the world. Solid blocks may not be spawned at an offset of ().
+	 * The type of block that is placed. Solid blocks cannot be placed at the entity's position when offset is [0, 0, 0].
 	 */
 	block_type?: string
 	/**
-	 * A list of blocks that can be replaced by the trail block.
+	 * Controls the horizontal placement pattern. 'corners' places four corner blocks, 'square' fills a square, and 'circle' fills a circular disk.
 	 */
-	replaceable_blocks?: readonly BlockReference[]
+	shape?: 'corners' | 'square' | 'circle'
 	/**
-	 * The radius of the horizontal square of blocks placed by the trail, centered on spawn_offset.
+	 * Maximum horizontal distance from the center at which blocks can be placed.
 	 */
-	radius?: number
+	extent?: number
 	/**
-	 * When true, replaces blocks matching replaceable_blocks even when normal block placement rules would prevent placement.
+	 * Offset from the entity's position for placement and checks. X and Z rotate with the nearest cardinal facing. Y is vertical.
 	 */
-	force_replace_matched_blocks?: boolean
+	offset?: [number, number, number]
 	/**
-	 * One or more conditions that must be met in order to cause the chosen block type to spawn.
+	 * Entity conditions that must pass before the trail places blocks.
 	 */
-	spawn_filter?: Filters
+	placement_filter?: Filters
 	/**
-	 * The distance from the entities current position to spawn the block. Capped at up to 16 blocks away. The X value is left/right(-/+), the Z value is backward/forward(-/+), the Y value is below/above(-/+).
+	 * Use 'none' to skip checks, 'block' to check block conditions, or 'standard' to also check normal placement rules such as entity clearance.
 	 */
-	spawn_offset?: readonly unknown[]
+	placement_checks?: 'none' | 'block' | 'standard'
+	/**
+	 * All conditions must pass. Block types within a condition are alternatives.
+	 */
+	placement_conditions?: readonly {
+		/**
+		 * Vertical offset from the trail block placement position.
+		 * Title: Y Offset
+		 */
+		y_offset?: number
+		/**
+		 * Block types that satisfy this condition at its vertical offset from the placement position.
+		 * Title: Block Types
+		 */
+		block_types?: readonly BlockReference[]
+	}[]
+	/**
+	 * If true, the entity places blocks only when it moves into a different block position or lands.
+	 */
+	place_only_on_block_position_change?: boolean
 }
 
 /**
@@ -5724,7 +5841,7 @@ export interface AdmireItem2 {
 	/**
 	 * The range of time in seconds to randomly wait before playing the sound again.
 	 */
-	sound_interval?: BDA | number
+	sound_interval?: BDB | number
 }
 
 /**
@@ -5742,7 +5859,7 @@ export interface AquaticChargeAttack {
 	/**
 	 * Range of time in seconds to wait before starting another charge.
 	 */
-	charge_cooldown_time?: BDA
+	charge_cooldown_time?: BDB
 	/**
 	 * Distance beyond the target the mob aims during a charge.
 	 */
@@ -5807,7 +5924,7 @@ export interface AvoidBlock {
 	/**
 	 * The range of time in seconds to randomly wait before playing the sound again.
 	 */
-	sound_interval?: BDA | number
+	sound_interval?: BDB | number
 }
 
 /**
@@ -5876,7 +5993,7 @@ export interface AvoidMobType {
 	/**
 	 * The range of time in seconds to randomly wait before playing the sound again.
 	 */
-	sound_interval?: BDA | number
+	sound_interval?: BDB | number
 }
 
 /**
@@ -5905,7 +6022,7 @@ export interface Beg {
 	/**
 	 * The range of time in seconds this mob will stare at the player holding a food they like, begging for it.
 	 */
-	look_time?: BHC
+	look_time?: BHE
 }
 
 /**
@@ -5938,7 +6055,7 @@ export interface CelebrateSurvive {
 	/**
 	 * Minimum and maximum time between firework (positive, in seconds).
 	 */
-	fireworks_interval?: BDA
+	fireworks_interval?: BDB
 	/**
 	 * The duration in seconds that the celebration lasts for.
 	 */
@@ -5967,7 +6084,7 @@ export interface Celebrate {
 	/**
 	 * Minimum and maximum time between jumping (positive, in seconds).
 	 */
-	jump_interval?: BDA
+	jump_interval?: BDB
 	/**
 	 * The event to trigger when the goal's duration expires.
 	 */
@@ -5975,7 +6092,7 @@ export interface Celebrate {
 	/**
 	 * Minimum and maximum time between sound events (positive, in seconds).
 	 */
-	sound_interval?: BDA
+	sound_interval?: BDB
 }
 
 /**
@@ -6022,7 +6139,7 @@ export interface CircleAroundAnchor {
 	/**
 	 * Horizontal distance from the anchor point this entity must stay within upon a successful radius adjustment.
 	 */
-	radius_range?: BDA
+	radius_range?: BDB
 	/**
 	 * A random value to determine when to increase the size of the radius up to the maximum. This has a 1/value chance every tick to do so.
 	 */
@@ -6030,11 +6147,11 @@ export interface CircleAroundAnchor {
 	/**
 	 * The number of blocks above the target that the next anchor point can be set. This value is used only when the entity is tracking a target.
 	 */
-	height_above_target_range?: BDA
+	height_above_target_range?: BDB
 	/**
 	 * The range of height in blocks offset the mob can have from it's anchor point.
 	 */
-	height_offset_range?: BDA
+	height_offset_range?: BDB
 	/**
 	 * A random value to determine when to change the height of the mob from the anchor point. This has a 1/value chance every tick to do so.
 	 */
@@ -6091,7 +6208,7 @@ export interface Croak {
 	/**
 	 * Random range in seconds after which the croaking stops. Can also be a constant.
 	 */
-	duration?: BDA
+	duration?: BDB
 	/**
 	 * Conditions for the behavior to start and keep running. The interval between runs only starts after passing the filters.
 	 */
@@ -6099,7 +6216,7 @@ export interface Croak {
 	/**
 	 * Random range in seconds between runs of this behavior. Can also be a constant.
 	 */
-	interval?: BDA
+	interval?: BDB
 }
 
 /**
@@ -6362,7 +6479,7 @@ export interface Dragonchargeplayer {
 	/**
 	 * Minimum and maximum distance, from the target, this entity can use this behavior.
 	 */
-	target_zone?: BDA
+	target_zone?: BDB
 	/**
 	 * The speed at which this entity turns while using this behavior.
 	 */
@@ -6459,7 +6576,7 @@ export interface Dragonstrafeplayer {
 	/**
 	 * Minimum and maximum distance, from the target, this entity can use this behavior.
 	 */
-	target_zone?: BDA
+	target_zone?: BDB
 	/**
 	 * The speed at which this entity turns while using this behavior.
 	 */
@@ -6600,7 +6717,7 @@ export interface DropItemFor {
 	/**
 	 * The valid times of day that this goal can be used. For reference: noon is 0.0, sunset is 0.25, midnight is 0.5, and sunrise is 0.75, and back to noon for 1.0.
 	 */
-	time_of_day_range?: BDA
+	time_of_day_range?: BDB
 }
 
 /**
@@ -6876,7 +6993,7 @@ export interface FireAtTarget {
 	/**
 	 * Target needs to be within this range for the attack to happen.
 	 */
-	attack_range?: BDA
+	attack_range?: BDB
 	/**
 	 * Entity anchor for the projectile spawn location.
 	 */
@@ -6991,7 +7108,7 @@ export interface FloatWander {
 	/**
 	 * Range of time in seconds the mob will float around before landing and choosing to do something else.
 	 */
-	float_duration?: BDA
+	float_duration?: BDB
 }
 
 /**
@@ -7042,7 +7159,7 @@ export interface FloatTempt {
 	/**
 	 * Range of random ticks to wait between tempt sounds.
 	 */
-	sound_interval?: BDA
+	sound_interval?: BDB
 	/**
 	 * The distance at which the mob will stop following the player.
 	 */
@@ -7502,7 +7619,7 @@ export interface JumpAroundTarget {
 	/**
 	 * The range deciding how close to and how far away from the target the landing position can be when jumping.
 	 */
-	landing_distance_from_target?: BDA
+	landing_distance_from_target?: BDB
 	/**
 	 * This angle (in degrees) is used for controlling the spread when picking a landing position behind the target. A zero spread angle means the landing position will be straight behind the target with no variance. A 90 degree spread angle means the landing position can be up to 45 degrees to the left and to the right of the position straight behind the target's view direction.
 	 */
@@ -7534,7 +7651,7 @@ export interface JumpAroundTarget {
 	/**
 	 * Target needs to be within this range for the jump to happen.
 	 */
-	valid_distance_to_target?: BDA
+	valid_distance_to_target?: BDB
 	/**
 	 * Conditions that need to be met for the behavior to start.
 	 */
@@ -7551,7 +7668,7 @@ export interface JumpToBlock {
 	/**
 	 * Minimum and maximum cooldown time-range (positive, in seconds) between each attempted jump.
 	 */
-	cooldown_range?: BDA
+	cooldown_range?: BDB
 	/**
 	 * Blocks that the mob can't jump to.
 	 */
@@ -7760,7 +7877,7 @@ export interface LookAtEntity {
 	/**
 	 * Time range to look at the nearest entity.
 	 */
-	look_time?: BDA
+	look_time?: BDB
 	/**
 	 * The angle in degrees that the mob can see in the X-axis (left-right).
 	 */
@@ -7800,7 +7917,7 @@ export interface LookAtPlayer {
 	/**
 	 * Time range to look at the nearest player.
 	 */
-	look_time?: BDA
+	look_time?: BDB
 	/**
 	 * The distance in blocks from which the entity will choose a target.
 	 */
@@ -7824,7 +7941,7 @@ export interface LookAtTarget {
 	/**
 	 * Time range to look at this mob's current target.
 	 */
-	look_time?: BDA
+	look_time?: BDB
 	/**
 	 * The angle in degrees that the mob can see in the X-axis (left-right).
 	 */
@@ -7852,7 +7969,7 @@ export interface LookAtTradingPlayer {
 	/**
 	 * Time range to look at the player this mob is trading with.
 	 */
-	look_time?: BDA
+	look_time?: BDB
 	/**
 	 * The angle in degrees that the mob can see in the X-axis (left-right).
 	 */
@@ -8487,7 +8604,7 @@ export interface NearestAttackableTarget {
 	/**
 	 * Time range (in seconds) between searching for an attack target, range is in (0, `attack_interval`]. Only used if `attack_interval` is greater than 0, otherwise `scan_interval` is used.
 	 */
-	attack_interval?: BDA | number
+	attack_interval?: BDB | number
 	/**
 	 * Alias for `attack_interval`; provides the same functionality as `attack_interval`.
 	 */
@@ -8766,7 +8883,7 @@ export interface Panic {
 	/**
 	 * The range of time in seconds to randomly wait before playing the sound again.
 	 */
-	sound_interval?: BDA
+	sound_interval?: BDB
 }
 
 /**
@@ -8898,11 +9015,11 @@ export interface PlaceBlock {
 	/**
 	 * XZ range from which the entity will try and place blocks in.
 	 */
-	xz_range?: BHC
+	xz_range?: BHE
 	/**
 	 * Y range from which the entity will try and place blocks in.
 	 */
-	y_range?: BHC
+	y_range?: BHE
 }
 
 /**
@@ -8934,7 +9051,7 @@ export interface PlayDead {
 	/**
 	 * The range of damage that may cause the goal to start depending on randomness. Damage taken below the min will never cause the goal to start. Damage taken above the max will always cause the goal to start.
 	 */
-	random_damage_range?: BHC
+	random_damage_range?: BHE
 	/**
 	 * The list of Entity Damage Sources that will cause this mob to play dead.
 	 */
@@ -9042,7 +9159,7 @@ export interface RamAttack {
 	/**
 	 * Minimum and maximum cooldown time-range (positive, in seconds) between each attempted ram attack.
 	 */
-	cooldown_range?: BDA
+	cooldown_range?: BDB
 	/**
 	 * The force of the knockback of the ram attack.
 	 */
@@ -9152,7 +9269,7 @@ export interface RandomHover {
 	/**
 	 * The height above the surface which the mob will try to maintain.
 	 */
-	hover_height?: BHC
+	hover_height?: BHE
 	/**
 	 * A random value to determine when to randomly move somewhere. This has a 1/interval chance to choose this goal
 	 */
@@ -9238,7 +9355,7 @@ export interface RandomLookAround {
 	/**
 	 * The range of time in seconds the mob will stay looking in a random direction before looking elsewhere
 	 */
-	look_time?: BHC
+	look_time?: BHE
 	/**
 	 * The probability of looking at the target.
 	 */
@@ -9256,11 +9373,11 @@ export interface RandomLookAround2 {
 	/**
 	 * Goal cooldown range in seconds.
 	 */
-	cooldown_range?: BDA | number
+	cooldown_range?: BDB | number
 	/**
 	 * Digging duration in seconds.
 	 */
-	digging_duration_range?: BDA
+	digging_duration_range?: BDB
 	/**
 	 * Amount of retries to find a valid target position within search range.
 	 */
@@ -9412,11 +9529,11 @@ export interface RangedAttack {
 	/**
 	 * Reload-time (in seconds), when not using a charged shot. Does not scale with target-distance.
 	 */
-	attack_interval?: BDA
+	attack_interval?: BDB
 	/**
 	 * Range of distances from the target within which the entity can perform a ranged attack.
 	 */
-	attack_range?: BDA
+	attack_range?: BDB
 	/**
 	 * Time (in seconds) between each individual shot when firing a burst of shots from a charged up attack.
 	 */
@@ -9603,7 +9720,7 @@ export interface SendEvent {
 		 * Title: Start Sound Event
 		 */
 		start_sound_event?: SoundEvent
-		sequence?: EGH_sequence
+		sequence?: EHC_sequence
 	}[]
 }
 
@@ -9852,7 +9969,7 @@ export interface Sniff {
 	/**
 	 * Cooldown range between sniffs in seconds.
 	 */
-	cooldown_range?: BDA
+	cooldown_range?: BDB
 	/**
 	 * Sniffing duration in seconds
 	 */
@@ -10488,7 +10605,7 @@ export interface SwoopAttack {
 	/**
 	 * Minimum and maximum cooldown time-range (in seconds) between each attempted swoop attack.
 	 */
-	delay_range?: BDA
+	delay_range?: BDB
 }
 
 /**
@@ -10525,11 +10642,11 @@ export interface TakeBlock {
 	/**
 	 * XZ range from which the entity will try and take blocks from.
 	 */
-	xz_range?: BHC
+	xz_range?: BHE
 	/**
 	 * Y range from which the entity will try and take blocks from.
 	 */
-	y_range?: BHC
+	y_range?: BHE
 }
 
 /**
@@ -10603,7 +10720,7 @@ export interface MoveAroundTarget {
 	/**
 	 * The range of distances from the target entity within which the goal should look for a position to move the owner entity to.
 	 */
-	destination_position_range?: BDA
+	destination_position_range?: BDB
 	/**
 	 * This angle (in degrees) is used for controlling the spread when picking a destination position behind the target. A zero spread angle means the destination position will be straight behind the target with no variance. A 90 degree spread angle means the destination position can be up to 45 degrees to the left and to the right of the position straight behind the target's view direction.
 	 */
@@ -10674,7 +10791,7 @@ export interface Tempt {
 	/**
 	 * Range of random ticks to wait between tempt sounds.
 	 */
-	sound_interval?: BDA
+	sound_interval?: BDB
 	/**
 	 * The distance at which the mob will stop following the player.
 	 */
@@ -10698,7 +10815,7 @@ export interface Tempt {
 }
 
 /**
- * Fires an event when this behavior starts, then waits for a duration before stopping. When stopping due to that timeout or due to being interrupted by another behavior, fires another event. query.timer_flag_<n> will return 1.0 on both the client and server when this behavior is running, and 0.0 otherwise.
+ * Fires an event when this behavior starts, then waits for a duration before stopping. Fires another event on timeout and, by default, when another behavior interrupts it. query.timer_flag_<n> will return 1.0 on both the client and server when this behavior is running, and 0.0 otherwise.
  * Title: Timer Flag
  */
 export interface TimerFlag {
@@ -10706,16 +10823,20 @@ export interface TimerFlag {
 	/**
 	 * Goal cooldown range in seconds.
 	 */
-	cooldown_range?: number | BDA
+	cooldown_range?: number | BDB
 	/**
 	 * Goal duration range in seconds.
 	 */
-	duration_range?: number | BDA
+	duration_range?: number | BDB
 	control_flags?: ControlFlags
 	/**
 	 * Event to run when the goal ends.
 	 */
 	on_end?: Trigger2
+	/**
+	 * Whether the 'on_end' events run when another goal interrupts this goal before its duration elapses.
+	 */
+	trigger_on_end_when_interrupted?: boolean
 	/**
 	 * Event to run when the goal starts.
 	 */
@@ -10837,11 +10958,11 @@ export interface UseKineticWeapon {
 	/**
 	 * The distance the mob retreats to once the target is closer than the midpoint of the item's "minecraft:kinetic_weapon" component's minimum and maximum "reach"
 	 */
-	reposition_distance?: BDA
+	reposition_distance?: BDB
 	/**
 	 * The distance the mob retreats to after all of the item's "minecraft:kinetic_weapon" component's "max_duration" values have elapsed
 	 */
-	cooldown_distance?: BDA
+	cooldown_distance?: BDB
 	/**
 	 * Multiplier applied to the mob's movement speed while repositioning
 	 */
@@ -11068,7 +11189,7 @@ export interface WorkComposter {
 	work_in_rain_tolerance?: number
 }
 
-export interface FBG_event_base {
+export interface FCB_event_base {
 	filters?: Filters
 	/**
 	 * Triggers additional events.
@@ -11085,11 +11206,11 @@ export interface FBG_event_base {
 	/**
 	 * Randomly selects one of the following items based upon their weight and the total weights.
 	 */
-	randomize?: readonly FBG_weighted_event_base[]
+	randomize?: readonly FCB_weighted_event_base[]
 	/**
 	 * A series of filters and components to be added.
 	 */
-	sequence?: readonly FBG_event_base[]
+	sequence?: readonly FCB_event_base[]
 	/**
 	 * Allows the entity to execute an event on the block at its home position
 	 */
@@ -11127,6 +11248,17 @@ export interface FBG_event_base {
 	 * Sets a property on the entity.
 	 */
 	set_property?: { readonly [key: string]: unknown }
+	/**
+	 * Allowing features to be placed at the entity's position
+	 */
+	place_feature?: {
+		/**
+		 * Specify the type of feature to place
+		 * Title: Feature
+		 */
+		feature?: string
+		target?: Subject
+	}
 	/**
 	 * Queues a command to be executed.
 	 */
@@ -11179,7 +11311,7 @@ export interface FBG_event_base {
 	/**
 	 * Will evaluate every filter in order and execute the first valid one
 	 */
-	first_valid?: readonly FBG_event_base[]
+	first_valid?: readonly FCB_event_base[]
 	/**
 	 * Determine how to unleash itself and/or attached entities
 	 */
@@ -11325,7 +11457,7 @@ export type EntityDamageSource =
  */
 export type Trigger2 = string | Trigger | readonly Trigger[]
 
-export interface BDA {
+export interface BDB {
 	/**
 	 * The X component.
 	 */
@@ -11347,6 +11479,7 @@ export type Effect =
 	| 'darkness'
 	| 'fatal_poison'
 	| 'fire_resistance'
+	| 'freezing'
 	| 'haste'
 	| 'health_boost'
 	| 'hunger'
@@ -11407,7 +11540,7 @@ export type BlockName = string
 /**
  * An entity definitions that this entity can breed with.
  */
-export interface BEG_breeds_with_spec {
+export interface BEH_breeds_with_spec {
 	/**
 	 * The entity definition of this entity's babies.
 	 */
@@ -11472,7 +11605,7 @@ export interface Triggers {
 	on_damage_sound_event?: SoundEvent
 }
 
-export interface BHC {
+export interface BHE {
 	/**
 	 * The X component.
 	 */
@@ -11542,7 +11675,7 @@ export type Range =
 			range_max?: number
 	  }
 
-export interface BJG_effect {
+export interface BJJ_effect {
 	/**
 	 * Effect name.
 	 */
@@ -11575,7 +11708,7 @@ export interface Block {
 	states?: { readonly [key: string]: string | boolean | number }
 }
 
-export interface CBB_interaction_spec {
+export interface CBE_interaction_spec {
 	/**
 	 * Loot table with items to add to the player's inventory upon successful interaction.
 	 */
@@ -11740,7 +11873,7 @@ export interface CBB_interaction_spec {
 	vibration?: 'none' | 'shear' | 'entity_die' | 'entity_act' | 'entity_interact'
 }
 
-export interface CDA_skip_data {
+export interface CDD_skip_data {
 	/**
 	 * The multiplier applied to horizontal velocity when jumping.
 	 */
@@ -11789,7 +11922,7 @@ export interface NameAction {
 	on_named?: Event
 }
 
-export type CFI_rangeXYZ = readonly unknown[]
+export type CGB_rangeXYZ = readonly unknown[]
 
 /**
  * An vector of 2 number.
@@ -11819,7 +11952,7 @@ export type Event2 =
 			target?: 'baby' | 'block' | 'damager' | 'other' | 'parent' | 'player' | 'self' | 'target'
 	  }
 
-export type CIA_duration = number
+export type CID_duration = number
 
 export type ParticleType =
 	| 'none'
@@ -11920,7 +12053,7 @@ export type ParticleType =
 	| 'redpoplarleaves'
 	| 'yellowpoplarleaves'
 
-export interface CJB_seats_spec {
+export interface CJE_seats_spec {
 	/**
 	 * Can be used to set a different camera radius when in third person or third person front camera. Value 0.0 is ignored.
 	 */
@@ -12008,7 +12141,7 @@ export interface EntitySpawn {
 /**
  * The list of items that this entity dislikes and will cause it to get angry if used while untamed.
  */
-export interface DBC_auto_reject_items {
+export interface DBG_auto_reject_items {
 	/**
 	 * Name of the item this entity dislikes and will cause it to get angry if used while untamed.
 	 */
@@ -12018,7 +12151,7 @@ export interface DBC_auto_reject_items {
 /**
  * The list of items that can be used to increase the entity's temper and speed up the taming process.
  */
-export interface DBC_feed_items {
+export interface DBG_feed_items {
 	/**
 	 * Name of the item this entity likes and can be used to increase this entity's temper.
 	 */
@@ -12049,7 +12182,7 @@ export type EntityTypes = readonly EntityType[] | EntityType
 /**
  * List of events to send.
  */
-export type EGH_sequence = readonly {
+export type EHC_sequence = readonly {
 	/**
 	 * Amount of time in seconds before starting this step.
 	 */
@@ -12075,7 +12208,7 @@ export interface AddOrRemove {
 	component_groups?: readonly string[] | string
 }
 
-export interface FBG_weighted_event_base {
+export interface FCB_weighted_event_base {
 	filters?: Filters
 	/**
 	 * Triggers additional events.
@@ -12092,11 +12225,11 @@ export interface FBG_weighted_event_base {
 	/**
 	 * Randomly selects one of the following items based upon their weight and the total weights.
 	 */
-	randomize?: readonly FBG_weighted_event_base[]
+	randomize?: readonly FCB_weighted_event_base[]
 	/**
 	 * A series of filters and components to be added.
 	 */
-	sequence?: readonly FBG_event_base[]
+	sequence?: readonly FCB_event_base[]
 	/**
 	 * UNDOCUMENTED
 	 */
@@ -12104,9 +12237,33 @@ export interface FBG_weighted_event_base {
 		vibration?: 'shear' | 'entity_act' | 'entity_interact'
 	}
 	/**
+	 * Allows an entity to drop its item in a given slot
+	 */
+	drop_item?: {
+		slot?:
+			| 'slot.armor.head'
+			| 'slot.armor.chest'
+			| 'slot.armor.legs'
+			| 'slot.armor.feet'
+			| 'slot.armor.body'
+			| 'slot.weapon.offhand'
+			| 'slot.weapon.mainhand'
+	}
+	/**
 	 * Sets a property on the entity.
 	 */
 	set_property?: { readonly [key: string]: unknown }
+	/**
+	 * Allowing features to be placed at the entity's position
+	 */
+	place_feature?: {
+		/**
+		 * Specify the type of feature to place
+		 * Title: Feature
+		 */
+		feature?: string
+		target?: Subject
+	}
 	/**
 	 * Queues a command to be executed.
 	 */
@@ -12118,10 +12275,73 @@ export interface FBG_weighted_event_base {
 		command?: string | readonly string[]
 	}
 	/**
+	 * Allows the owner entity to emit sounds
+	 */
+	play_sound?: {
+		/**
+		 * Specifies the sound event to play
+		 * Title: Sound
+		 */
+		sound?: string
+	}
+	/**
+	 * Allowing particles to be emitted at the center of the entity's bounding box
+	 */
+	emit_particle?: {
+		/**
+		 * Specifies the type of particle to emit
+		 * Title: Particle
+		 */
+		particle?: string
+	}
+	/**
+	 * Stops the entity's movement
+	 */
+	stop_movement?: {
+		/**
+		 * Specifies whether vertical movement should be stopped
+		 * Title: Stop Vertical Movement
+		 */
+		stop_vertical_movement?: boolean
+		/**
+		 * Specifies whether horizontal movement should be stopped
+		 * Title: Stop Horizontal Movement
+		 */
+		stop_horizontal_movement?: boolean
+	}
+	/**
+	 * Sets the entity's home position to its current position
+	 */
+	set_home_position?: Record<string, never>
+	/**
+	 * Will evaluate every filter in order and execute the first valid one
+	 */
+	first_valid?: readonly FCB_event_base[]
+	/**
+	 * Determine how to unleash itself and/or attached entities
+	 */
+	unleash?: {
+		/**
+		 * If true, it unleashes the entity from the entity it is leashed to
+		 * Title: Unleash Self
+		 */
+		unleash_self?: boolean
+		/**
+		 * If true, it unleashes all entities that are leashed to the entity
+		 * Title: Unleash Others
+		 */
+		unleash_others?: boolean
+	}
+	/**
 	 * The weight on how likely this section is to trigger.
 	 */
 	weight?: number
 }
+
+/**
+ * The subject of this filter test.
+ */
+export type Subject = 'block' | 'other' | 'parent' | 'player' | 'self' | 'target' | 'damager'
 
 /**
  * An object that describes an item.
@@ -12323,6 +12543,7 @@ export type BF_filters_spec =
 			RandomChance &
 			RedstoneStrengthAtPosition &
 			RiderCount &
+			Speed &
 			SurfaceMob &
 			TakingFireDamage &
 			TargetDistance &
@@ -12332,11 +12553,6 @@ export type BF_filters_spec =
 			Weather &
 			YRotation &
 			unknown)
-
-/**
- * The subject of this filter test.
- */
-export type Subject = 'block' | 'other' | 'parent' | 'player' | 'self' | 'target' | 'damager'
 
 /**
  * Tests the health of the subject.
@@ -13993,6 +14209,20 @@ export interface RiderCount {
 	subject?: Subject
 	/**
 	 * An integer value.
+	 */
+	value: number
+}
+
+/**
+ * Compares the subject's speed in meters per second. Vertical speed is signed.
+ * Title: Speed
+ */
+export interface Speed {
+	test: 'speed' | 'horizontal_speed' | 'vertical_speed'
+	operator?: Operator
+	subject?: Subject
+	/**
+	 * The speed to compare against, in meters per second.
 	 */
 	value: number
 }

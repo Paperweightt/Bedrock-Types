@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\pbr\pbr.json
+// Source entry: resource/pbr/pbr.json
 export interface ResourcePbrDocument {
 	format_version?: FormatVersion
 	/**

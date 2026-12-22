@@ -1,5 +1,5 @@
 // AUTO-GENERATED from Blockception/Minecraft-bedrock-json-schemas — do not edit by hand.
-// Source entry: resource\sounds\sound_definitions.json
+// Source entry: resource/sounds/sound_definitions.json
 /**
  * The collection of sound definitions this resourcepack has defined.
  * Title: Sound Definitions
